@@ -45,5 +45,7 @@ jobs:
           tags: |
             ${{ steps.ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}:latest
             ${{ steps.ecr.outputs.registry }}/${{ env.ECR_REPOSITORY }}:${{ github.sha }}
+          build-args: |
+            ZAILA_BUILD=${{ github.sha }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
